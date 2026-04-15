@@ -1,0 +1,143 @@
+<html>
+
+<body>
+
+    <hr>
+       
+        <h3>summary:</h3>
+        <p>class:&nbsp;{{classes}}</p> <p>stream:&nbsp;{{streams}}</p> <p>round/circle:&nbsp;{{rounds}}</p> <p>teacher:&nbsp;{{names}}</p>
+        <p>year:{{year}}</p>
+        
+        <hr>
+
+    <a href="{{url_for('homeroom_sheet')}}"><button type="button">back</button></a>
+
+    <hr>
+
+    <h1>winner of the speech circle</h1>
+    <form action="/homeroom_report" method="POST">
+    <table border="1">
+        <tr>
+            <th>NAME</th>
+            <th>CLASS</th>
+            <th>STREAM</th>
+            <th>ROUND/CIRCLE</th>
+            <th>SCORE</th>
+
+        </tr>
+       
+        {%if hoorey%}
+        {%for data in hoorey%}
+        <tr>
+            <td>
+                <input type="text" name="name" value="{{data.name}}">
+            </td>
+
+            <td>
+                <input type="text" name="class" value="{{data.classes}}">
+            </td>
+
+            <td>
+                <input type="text" name="stream" value="{{data.stream}}">
+            </td>
+
+            <td>
+                <input type="text" name="rounds" value="{{data.round_circle}}">
+            </td>
+
+
+            <td>
+                <input type="text" name="score" value="{{data.total_score}}">
+            </td>
+        </tr>
+
+        {%endfor%}
+        {%else%}
+        <tr>
+            <td> No data found!</td>
+        </tr>
+        {%endif%}
+
+    </table ><br><br>
+     
+
+    <label>year</label>
+    <input type="text" name="year_sent" value="{{year}}">
+
+    <button type="submit" name="current_winner">submit</button>
+
+    </form>
+    <hr>
+
+    <h1>most improved winner</h1>
+    <form >
+    <table border="1">
+        <tr>
+            <th>NAME</th>
+            <th>CLASS</th>
+            <th>STREAM</th>
+            <th>CURRENT SCORE</th>
+            <th>PREVIOUS SCORE</th>
+            <th>IMPROVED SCORE</th>
+        </tr>
+
+        <tr>
+            
+                  <td>
+                <input type="text" name="name" value="">
+            </td>
+
+            <td>
+                <input type="text" name="class" value="">
+            </td>
+
+            <td>
+                <input type="text" name="stream" value="">
+            </td>
+
+            <td>
+                <input type="text" name="current_score" value="">
+            </td>
+            
+            <td>
+                <input  type="text" name="previous_score" value="">
+            </td>
+
+            <td>
+                <input type="text" name="improved_score" value="">
+            </td>
+
+        </tr>
+    </table><br><br>
+     <button type="submit">submit</button>
+
+     </form>
+    <hr>
+
+    <h1>optional award </h1>
+   <form action="/homeroom_report" method="POST">
+    <label>name:</label>
+    <input type="text" name="name"><br><br>
+
+    <label>reason:</label>
+    <textarea name="reason"></textarea><br><br>
+
+    <label>class:</label>
+    <input type="text" name="class" value="{{classes}}"><br><br>
+
+
+    <label>stream:</label>
+    <input type="text" name="stream" value="{{stream}}"><br><br>
+
+    <label>round/circle:</label>
+    <input type="text" name="rounds" value="{{rounds}}"><br><br>
+
+    <label>date:</label>
+    <input type="date" name="date">
+
+
+    <button type="submit" name="optional_winner">submit</button>
+    </form>
+
+</body>
+</html>

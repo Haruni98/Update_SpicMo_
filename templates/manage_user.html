@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+
+<button><a href ="{{url_for('dashboard_admin')}}">back</a></button>
+    <hr>
+    <body>
+        <p>manage homeroom teachers:</p>
+        {%if users%}
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>Class</th>
+                <th>stream</th>
+                <th>Password</th>
+                <th>Round</th>
+                <th>edit</th>
+            </tr>
+             {% for rows in users%}
+            <tr>
+
+                <td>{{rows.names}}</td>
+                <td>{{rows.classes}}</td>
+                <td>{{rows.streams}}</td>
+                <td>{{rows.passwords}}</td>
+                <td>{{rows.round_circle}}</td>
+                <td><button type="button"><a href="">edit</a></button></td>
+            </tr>
+            {% endfor %}
+        </table>
+        {%else%}
+        <p>no record found!</p>
+        {%endif%}
+    </body>
+</html>

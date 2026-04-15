@@ -1,0 +1,96 @@
+<html>
+
+<body>
+
+    <hr>
+   <button><a href ="{{url_for('dashboard_admin')}}">back</a></button>
+    <hr>
+
+    <form action="/admin_report_sc" method="POST">
+        <label>from:</label>
+        <input type="date" name="from">
+        <label>To:</label>
+        <input type="date" name="to">
+
+        <button type="submit" name="report">check
+
+        </button>
+    </form>
+
+    <hr>
+    <p>winner of the speech circle</p>
+
+    <table border="1">
+        <tr>
+            <th>NAME</th>
+            <th>CLASS</th>
+            <th>STREAM</th>
+            <th>ROUND/CIRCLE</th>
+            <th>SCORE</th>
+            <th>DATE</th>
+
+        </tr>
+
+        {%if success%}
+        {%for data in success%}
+        <tr>
+            <td>{{data.name}}</td>
+            <td>{{data.class}}</td>
+            <td>{{data.stream}}</td>
+            <td>{{data.round_circle}}</td>
+            <td>{{data.total_score}}</td>
+            <td>{{data.date_report}}</td>
+        </tr>
+        {%endfor%}
+        {%else%}
+        <p>no data found</p>
+        {%endif%}
+    </table>
+
+    <hr>
+    <p>optinal winner</p>
+
+    <form action="/admin_report_sc" method="POST">
+        <form action="/admin_report_sc" method="POST">
+        <label>from:</label>
+        <input type="date" name="from">
+        <label>To:</label>
+        <input type="date" name="to">
+
+        <button type="submit" name="report_optional">check
+
+        </button>
+    </form>
+
+    <hr>
+
+    <table border="1">
+
+        <tr>
+            <th>NAME</th>
+            <th>REASON</th>
+            <th>CLASS</th>
+            <th>STREAM</th>
+            <th>ROUND</th>
+            <th>DATE</th>
+        </tr>
+
+        {%if suv%}
+        {%for row in suv%}
+        <tr>
+
+            <td>{{row.names}}</td>
+            <td>{{row.reason}}</td>
+            <td>{{row.classes}}</td>
+            <td>{{row.stream}}</td>
+            <td>{{row.round_circle}}</td>
+            <td>{{row.date_report}}</td>
+
+        </tr>
+        {%endfor%}
+        {%else%}
+        <p>no data found</p>
+        {%endif%}
+    </table>
+</body>
+</html>

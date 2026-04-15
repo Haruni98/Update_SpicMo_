@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <hr>
+        <a href="{{url_for('homeroom_sheet')}}"><button type="button">back</button></a>
+        <hr>
+        <h2>Homeroom sheet:Oral Book review</h2>
+        <h3>summary:</h3>
+        <p>Date:</p> <p>class:</p> <p>stream:</p> <p>status:</p> <p>teacher:</p>
+        <hr>
+
+        <form action="/homeroom_resb" method="POST">
+            <label>Name:</label>
+            <select name="name">
+                <option value="name1">name1</option>
+                <option value="name2">name2</option>
+            </select><br><br>
+
+            <label>book title:</label>
+            <input type="text" name="topic"><br><br>
+
+            <label>Date:</label>
+            <input type="date" name="date"><br><br>
+
+            <label>time spent:</label><br>
+            <input type="text" name="time_spent"><br><br>
+
+            <label>time management grade:</label>
+            <select name="grade">
+                <option value="5">A</option>
+                <option value="4">B</option>
+                <option value="3">C</option>
+            </select><br><br>
+
+            <label>book review quality:</label>
+            <select   name="speech_grade">
+                <option value="5">A</option>
+                <option value="4">B</option>
+                <option value="3">C</option>
+
+            </select><br><br>
+
+            <label>
+                1 new word word definition ,2 sentences grade
+            </label>
+             <select name="section2_marks">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option vlaue="C">C</option>
+             </select><br><br>
+
+            <label>comments:</label>
+            <textarea name="comment"></textarea><br><br>
+
+            <button type="submit">save</button>  <button type="reset">reset</button>
+            
+        </form>
+      <hr>
+       <a href="{{url_for('logout')}}"><button type="button">logout</button></a>
+    </body>
+</html>

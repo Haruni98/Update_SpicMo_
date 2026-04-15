@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <hr>
+        <a href="{{url_for('homeroom_sheet')}}"><button type="button">speech</button></a>
+        <a href="{{url_for('homeroom_sheetb')}}"><button type="button">book review</button></a>
+        <a href="{{url_for('new_student')}}"><button type="button">new student</button></a>
+        <a href="{{url_for('view_student')}}"><button type="button">view student</button></a>
+        <a href="{{url_for('homeroom_report')}}"><button type="button">report</button></a>
+        <a href="{{url_for('hm_setting')}}"><button type="button">setting</button></a>
+        
+        <hr>
+        <h2>homerooom sheet:speech</h2>
+        <h3>summary:</h3>
+        <p>class:&nbsp;{{classes}}</p> <p>stream:&nbsp;{{streams}}</p> <p>round/circle:&nbsp;{{rounds}}</p> <p>teacher:&nbsp;{{names}}</p>
+        <p>year:{{year}}</p>
+        
+        <hr>
+
+        <form action="/homeroom_sheet" method="POST">
+            <label>Name:</label>
+            <select name="name">
+                {%if get_names%}
+
+                {%for names in get_names%}
+                /*<option value="{{names.name}}">{{names.name}}</option>
+                {%endfor%}
+                {%endif%}
+                {%if not get_names%}
+                <option>No name found</option>
+                {%endif%}
+            </select> &nbsp;&nbsp;
+            <br><br>
+
+             <label>class:</label>
+             <input type="text" name=classey value="{{classes}}"><br><br>
+
+             <label>stream:</label>
+             <input type="text" name="streamey" value="{{streams}}"><br><br>
+
+            <label>speech topic:</label>
+            <input type="text" name="topic"><br><br>
+
+            <label>Date:</label>
+            <input type="date" name="date_speech"><br><br>
+
+            <label>time spent:</label><br>
+            <input type="text" name="time_spent"><br><br>
+
+            <label>time grade:</label>
+            <select name="time_grade">
+                <option value="5">A</option>
+                <option value="4">B</option>
+                <option value="3">C</option>
+            </select><br><br>
+
+            <label>speech quality:</label>
+            <select   name="speech_grade">
+                <option value="5">A</option>
+                <option value="4">B</option>
+                <option value="3">C</option>
+
+            </select><br><br>
+
+            <label>comments:</label>
+            <textarea name="comment"></textarea><br><br>
+
+            <label>round/circle:</label>
+            <input type="text" name="rounds" value="{{rounds}}"><br><br>
+
+            <label>year:</label>
+        
+            <input type="text" name="year_speech" value="{{year}}"><br><br>
+
+            <button type="submit">save</button>  <button type="reset">reset</button>
+            
+        </form>
+      <hr>
+        
+           <a href="{{url_for('logout')}}"><button type="button">logout</button></a> 
+        
+           
+    </body>
+</html>

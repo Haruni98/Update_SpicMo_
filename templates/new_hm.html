@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <body>
+
+        <button><a href ="{{url_for('dashboard_admin')}}">back</a></button>
+        <hr>
+
+        <h1>Allocate to homeroom</h1>
+        <form action="/new" method="POST">
+            <label>name:</label>
+            <input type="text" name="hm">
+            <br><br>
+            <label>role:</label>
+            <select name="role">
+                <option value="homeroom">homeroom</option>
+                <option vlaue="admin">admin</option>
+            </select><br><br>
+
+            <select name="class">
+                <option value="FORM1">Form1</option>
+                <option value="FORM2">Form2</option>
+                <option value="FORM3">Form3</option>
+                <option value="FORM4">Form4</option>
+                <option value="FORM5">Form5</option>
+                <option value="FORM6">Form6</option>
+            </select><br><br>
+
+            <select name="stream">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="E">E</option>
+                <option value="F">F</option>
+                <option value="G">G</option>
+                <option value="H">H</option>
+            </select><br><br>
+
+             <label>password:</label>
+            <input type="password" name="password"><br><br>
+
+            <label>Round:</label>
+            <select  name="round">
+                <option value="round 1">round 1</option>
+                <option value="round 2">round 2</option>
+                <option value="round 3">round 3</option>
+                <option value="round 4">round 4</option>
+                <option value="round 5">round 5</option>
+                <option value="round 6">round 6</option>
+                <option value="round 7">round 7</option>
+                <option value="round 8">round 8</option>
+                <option value="round 9">round 9</option>
+                <option value="round 10">round 10</option>
+                <option value="round 11">round 11</option>
+                <option value="round 12">round 12</option>
+            </select><br><br>
+
+            <button type="submit">save</button> <button type="reset">clear</button>
+        </form>
+    </body>
+</html>

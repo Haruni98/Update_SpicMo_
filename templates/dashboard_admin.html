@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h1>admin DASHBOARD PAGE</h1>
+
+        <hr>
+        <button><a href="">speech circles</a></button>
+        <button><a href="">book review circles</a></button>
+        <button><a href="{{url_for('admin_report_lb')}}">report</a></button>
+        <button><a href="{{url_for('manage_user')}}">manage</a></button>
+        <button><a href ="{{url_for('allocate')}}">allocate</a></button>
+        
+        <hr>
+        <form action="/dashboard_admin" method="POST">
+            <label>date:</label>
+            <input type="date" name="date">
+                   
+            <button type="submit" name="speech_round">search</button>
+            <button type="reset">clear</button>
+        </form>
+
+        <hr>
+
+        <table border="1">
+
+            <tr>
+                <th>NAME</th>
+                <th>TOPIC</th>
+                <th>DATE</th>
+                <th>TIME GRADE</th>
+                <th>SPEECH GRADE</th>
+                <th>ROUND</th>
+                <th>CLASS</th>
+                <th>STREAM</th>
+                <TH>TOTAL SCORE</TH>
+            </tr>
+        {%if cool%}
+        {%for data in cool%}
+            <tr>
+                <td>{{data.name}}</td>
+                <td>{{data.topic}}</td>
+                <td>{{data.date_speech}}</td>
+                <td>{{data.time_grade}}</td>
+                <td>{{data.speech_quality}}</td>
+                <td>{{data.round_circle}}</td>
+                <td>{{data.classes}}</td>
+                <td>{{data.stream}}</td>
+                <td>{{data.total_score}}</td>
+            </tr>
+        {%endfor%}
+
+        </table>
+
+        {%else%}
+        <p>no data found.</p>
+
+        {%endif%}
+        <hr>
+
+        
+        <h3>summary:</h3>
+         <p>role:{{roles}}</p> <p>name:{{names}}</p> <p>year:{{years}}</p>
+        <hr>
+
+        <a href="{{url_for('logout')}}"><button type="button">logout</button></a> 
+
+    </body>
+</html>

@@ -1,0 +1,174 @@
+<html>
+    <body>
+
+        <a href="{{url_for('homeroom_sheet')}}"><button type="button">back</button></a>
+        <hr>
+      <h1>summary</h1>
+       
+      <p>class:&nbsp;{{classes}}</p> <p>stream:&nbsp;{{streams}}</p> 
+      <p>round/circle:&nbsp;{{rounds}}</p> <p>teacher:&nbsp;{{names}}</p>
+      <p>year:{{year}}</p>
+       <p>password:{{passey}}</p>
+
+        <hr>
+        HOMEROOM SETTING<br><br>
+
+    
+
+        <b>homeroom edit:</b><br><br>
+        <form action="/homeroom_setting" method="POST">
+            <label>round:</label>
+            <select name="round" value="{{rounds}}"> <br><br>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+                <option value="21">21</option>
+                <option value="22">22</option>
+
+            </select>
+
+            <label>year:</label>
+            <select name="year" value="{{year}}"><br><br>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+            </select>
+
+            <label>change password:</label>
+            <input type="text" name="password" value="{{passey}}">
+
+            <button type="submit" name="change_homeroom">save</button>
+        </form>
+
+        <hr>
+
+        <b>class edit:<small>class</small></b>
+       
+<hr> 
+        <form action="/homeroom_setting" method="POST">
+
+            <table border="1">
+                <tr>
+                    <th>SJNUMBER</th>
+                    <th>NAME</th>
+                    <th>CLASS</th>
+                    <th>STREAM</th>
+                    <th>ROUND/CIRCLE</th>
+                    <th>YEAR</th>
+                    <th>STATUS</th>
+                </tr>
+
+                {%if success%}
+
+                {%for row in success%}
+
+                <tr>
+                    <td>
+                        <input type="text" name="sjnumber" value="{{row.sjnumber}}">
+                    </td>
+
+                    <td>
+                        <input type="text" name="name" value="{{row.name}}">
+                    </td>
+
+                    <td>
+                         <select name="classes">
+                <option value="{{row.classes}}">{{row.classes}}</option>
+                <option value="FORM1">Form1</option>
+                <option value="FORM2">Form2</option>
+                <option value="FORM3">Form3</option>
+                <option value="FORM4">Form4</option>
+                <option value="FORM5">Form5</option>
+                <option value="FORM6">Form6</option>
+            </select>
+                    </td>
+          
+                    <td>
+            <select name="stream">
+                <option value="{{row.stream}}">{{row.stream}}</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="E">E</option>
+                <option value="F">F</option>
+                <option value="G">G</option>
+                <option value="H">H</option>
+            </select>
+                    </td>
+
+                    <td>
+                           <select name="rounds"> 
+                <option value="{{row.round_circle}}">{{row.round_circle}}</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+                <option value="21">21</option>
+                <option value="22">22</option>
+
+            </select>
+                    </td>
+
+                    <td>
+            <select name="year">
+                <option value="{{row.year_speech}}">{{row.year_speech}}</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+            </select>
+                    </td>
+
+                    <td>
+                        <input type="checkbox" name="status" value="FALSE">
+                    </td>
+
+                </tr>
+
+                    
+                {%endfor%}
+                {%endif%}
+            </table>
+
+            <button type="submit" name="change_student">save</button>
+
+        </form>
+    </body>
+</html>
